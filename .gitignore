@@ -1,0 +1,14 @@
+/.agent-memory/
+/.agents/
+/.aws/
+/.codex/
+/.venv/
+__pycache__/
+/mono/
+*.ttf
+*.otf
+!/DeutschGotischmono/FetteDeutscheMono.ttf
+!/DeutschGotischmono/DeutschGotischMono.otf
+!/DeutschGotischmono/DeutschGotischMono-Heavy.otf
+!/DeutschGotischmono/DeutschGotischMono-Outline.otf
+!/DeutschGotischmono/DeutschGotischMono-Shadow.otf
