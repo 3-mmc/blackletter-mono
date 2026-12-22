@@ -1,48 +1,67 @@
 # Blackletter Mono
 
-Five fixed-width adaptations of historical blackletter, based on Dieter Steffmann’s digitizations of Deutsch-Gotisch and Rudolf Koch’s Fette deutsche Schrift.
+Fünf gebrochene Schriften mit fester Zeichenbreite. Grundlage sind Dieter Steffmanns Digitalisierungen von Deutsch-Gotisch und Rudolf Kochs Fetter deutscher Schrift.
 
-![A terminal specimen with aligned file sizes and names, German text, code punctuation, and samples of all five blackletter faces.](docs/terminal-specimen.png)
+![Deutsch-Gotisch Terminal in einer Shell mit ausgerichteten Dateinamen, deutschen Sonderzeichen, Pfeilen und einem Rahmen aus Linienzeichen.](docs/terminal-specimen.png)
 
-The terminal preview uses Deutsch-Gotisch Mono for every shell character. The file sizes and names align on its 540-unit grid. The strip below compares the five faces at the same text size.
+## Herunterladen und installieren
 
-## Download and install
+Melde dich bei GitHub an und wähle **Code → Download ZIP**, um alle Schriften zu laden. Für die Shell sind **Deutsch-Gotisch Terminal** und **Fette Deutsche Terminal** die Ausgangspunkte. Outline und Shadow kommen bei größeren Schriftgraden besser zur Geltung.
 
-Sign in to GitHub and use **Code → Download ZIP** to copy the whole set, or download a face below.
+| Schnitt | Zeichenbreite je 1.000 Einheiten | Terminal | Display |
+| --- | ---: | --- | --- |
+| Deutsch-Gotisch | 540 | [OTF](Terminal/DeutschGotischTerminal.otf?raw=true) | [OTF](DeutschGotischmono/DeutschGotischMono.otf?raw=true) |
+| Deutsch-Gotisch Heavy | 540 | [OTF](Terminal/DeutschGotischTerminal-Heavy.otf?raw=true) | [OTF](DeutschGotischmono/DeutschGotischMono-Heavy.otf?raw=true) |
+| Deutsch-Gotisch Outline | 540 | [OTF](Terminal/DeutschGotischTerminal-Outline.otf?raw=true) | [OTF](DeutschGotischmono/DeutschGotischMono-Outline.otf?raw=true) |
+| Deutsch-Gotisch Shadow | 540 | [OTF](Terminal/DeutschGotischTerminal-Shadow.otf?raw=true) | [OTF](DeutschGotischmono/DeutschGotischMono-Shadow.otf?raw=true) |
+| Fette Deutsche | 440 | [TTF](Terminal/FetteDeutscheTerminal.ttf?raw=true) | [TTF](DeutschGotischmono/FetteDeutscheMono.ttf?raw=true) |
 
-| Face | Cell per 1,000 units | Font file |
-| --- | ---: | --- |
-| Deutsch-Gotisch Mono | 540 | [Regular](DeutschGotischmono/DeutschGotischMono.otf?raw=true) |
-| Deutsch-Gotisch Mono Heavy | 540 | [Heavy](DeutschGotischmono/DeutschGotischMono-Heavy.otf?raw=true) |
-| Deutsch-Gotisch Mono Outline | 540 | [Outline](DeutschGotischmono/DeutschGotischMono-Outline.otf?raw=true) |
-| Deutsch-Gotisch Mono Shadow | 540 | [Shadow](DeutschGotischmono/DeutschGotischMono-Shadow.otf?raw=true) |
-| Fette Deutsche Mono | 440 | [Fette Deutsche](DeutschGotischmono/FetteDeutscheMono.ttf?raw=true) |
-
-On macOS, open the file in Font Book and choose **Install**. On Windows, right-click the file and choose **Install**. On Linux, open the file in your desktop’s font installer or run the following from the extracted repository.
+Öffne die Schrift unter macOS in der Schriftsammlung und wähle **Installieren**. Unter Windows findest du **Installieren** im Kontextmenü der Datei. Unter Linux kannst du die Schrift mit der Schriftverwaltung öffnen oder die Terminal-Schnitte aus dem entpackten Repository installieren.
 
 ```sh
 mkdir -p ~/.local/share/fonts/blackletter-mono
-cp DeutschGotischmono/*.otf DeutschGotischmono/*.ttf ~/.local/share/fonts/blackletter-mono/
+cp Terminal/*.otf Terminal/*.ttf ~/.local/share/fonts/blackletter-mono/
 fc-cache -f ~/.local/share/fonts/blackletter-mono
 ```
 
-Choose **Deutsch-Gotisch Mono** in your terminal’s font settings. Heavy is another option for shell text. Outline and Shadow show their detail at larger sizes. Paste this into a shell to compare alignment and commonly confused characters.
+Wähle anschließend **Deutsch-Gotisch Terminal** in den Schrifteinstellungen deines Terminalprogramms. Mit diesem Beispiel kannst du die Zeichen direkt vergleichen.
 
 ```sh
-printf '%-20s %6s\n' 'Datei' 'Größe' 'Märchen.txt' '1.2K' 'Schriftprobe.txt' '4.8K'
-printf '%s\n' '0O  1Il  [] {}  !=  ->' 'ÄÖÜ äöü ß ſ'
+printf '%s\n' '┌────────────────────────────┐' \
+  '│  0O  1Il  [] {}  - =  ≠    │' \
+  '│  ÄÖÜ äöü ß ẞ € ←↑→↓ ░▒▓█   │' \
+  '└────────────────────────────┘'
+printf '%s\n' $'Fette Deutsche: QQ_ | Ä A\u0308 | q\u0301'
 ```
 
-See the [font audit](docs/font-audit.md) for the glyph coverage, small-size legibility, and spacing issues.
+## Schriftprobe im Vergleich
 
-## Build and provenance
+### Ursprüngliche Display-Schnitte
 
-The five checked-in fonts are the original conversion outputs. The included FontTools builder writes fresh outputs to `mono/`. It preserves the 540- and 440-unit cells, centers narrower glyphs, and condenses glyphs whose source advance exceeds the cell width.
+![Zeichenprobe der fünf Display-Schnitte mit Q, O und Null, I, Eins und l, Satzzeichen und gebrochenen Versalien.](docs/glyphen-vorher.png)
 
-The build expects `FetteDeutscheSchrift.ttf` beside `build_mono.py` and the four `Deutsch-Gotisch*.otf` originals under `deutsch-gotisch/`. With those inputs and permission to adapt them, run the following from the repository root.
+### Neue Terminal-Schnitte
+
+![Vergleichsprobe der fünf Terminal-Schnitte mit kürzerem Q, gepunkteter Null, deutlicheren Satzzeichen und neuen Symbolen.](docs/glyphen-nachher.png)
+
+Der Schweif des `Q` bleibt bei Fette Deutsche in seiner Zelle. Ein Punkt unterscheidet die Null vom `O`, der Fuß die Eins vom kleinen `l`. Der Bindestrich hat einen Strich, das Gleichheitszeichen zwei. Hinzu kommen unter anderem `€`, `ẞ`, Pfeile, Rahmen- und Blockzeichen sowie kombinierende Akzente. Die vier Deutsch-Gotisch-Schnitte teilen sich nun die vertikalen Metriken. [Zum Prüfbericht](docs/font-audit.md)
+
+## Schriften bauen
+
+Die Terminal-Schnitte entstehen aus den fünf mitgelieferten Display-Schnitten und werden unter `Terminal/` gespeichert.
+
+```sh
+uv run --no-project --with fonttools==4.69.1 python build_terminal.py
+```
+
+Für den ursprünglichen Monospace-Bau erwartet `build_mono.py` die Datei `FetteDeutscheSchrift.ttf` im Projektverzeichnis und die vier Dateien `Deutsch-Gotisch*.otf` unter `deutsch-gotisch/`. Mit den Quelldateien und der entsprechenden Erlaubnis erzeugt der folgende Aufruf die Display-Schnitte unter `mono/`.
 
 ```sh
 uv run --no-project --with fonttools==4.69.1 python build_mono.py
 ```
 
-The source font metadata credits Typographer Mediengestaltung, 2002, and Dieter Steffmann for digitization and hinting. The Fette deutsche Schrift metadata also credits Rudolf Koch for the original design. All five workspace source files match the fonts in the 1001 Fonts downloads byte for byte. The accompanying FFC license permits use and requires written permission for modification and publication. This private repository is for personal device sync. [Deutsch-Gotisch source](https://www.1001fonts.com/deutsch-gotisch-font.html) · [Fette deutsche Schrift source](https://www.1001fonts.com/fette-deutsche-schrift-font.html) · [FFC terms](https://www.1001fonts.com/licenses/ffc.html)
+## Herkunft und Lizenz
+
+Die Originaldateien nennen Typographer Mediengestaltung (2002), Dieter Steffmann für Digitalisierung und Hinting sowie Rudolf Koch für den Entwurf der Fetten deutschen Schrift. Die fünf Quelldateien stimmen bytegenau mit den Downloads von 1001 Fonts überein. [Deutsch-Gotisch](https://www.1001fonts.com/deutsch-gotisch-font.html) · [Fette deutsche Schrift](https://www.1001fonts.com/fette-deutsche-schrift-font.html)
+
+Steffmann beschreibt in seinem Profil die freie kommerzielle Nutzung seiner Schriften. Die FFC-Lizenz in den beiden Downloadarchiven verlangt für Änderungen und Veröffentlichungen eine schriftliche Erlaubnis. Dieses private Repository dient dem Abgleich zwischen eigenen Geräten. [Steffmanns Profil](https://www.1001fonts.com/users/steffmann/) · [FFC-Lizenz](https://www.1001fonts.com/licenses/ffc.html)

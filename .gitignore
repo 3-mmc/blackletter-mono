@@ -12,3 +12,5 @@ __pycache__/
 !/DeutschGotischmono/DeutschGotischMono-Heavy.otf
 !/DeutschGotischmono/DeutschGotischMono-Outline.otf
 !/DeutschGotischmono/DeutschGotischMono-Shadow.otf
+!/Terminal/*.otf
+!/Terminal/*.ttf

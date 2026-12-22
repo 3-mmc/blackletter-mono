@@ -115,7 +115,7 @@ def build(src, out, family, cell):
 
     OUT_DIR.mkdir(exist_ok=True)
     font.save(OUT_DIR / out)
-    print(f"wrote mono/{out} (cell {cell})")
+    print(f"Erstellt: mono/{out} (Zeichenbreite {cell})")
 
 
 if __name__ == "__main__":
@@ -123,15 +123,15 @@ if __name__ == "__main__":
         try:
             cell = int(sys.argv[4])
         except ValueError:
-            sys.exit("CELL must be an integer from 1 to 32767.")
+            sys.exit("CELL muss eine ganze Zahl zwischen 1 und 32767 sein.")
         if not 1 <= cell <= 32767:
-            sys.exit("CELL must be an integer from 1 to 32767.")
+            sys.exit("CELL muss eine ganze Zahl zwischen 1 und 32767 sein.")
         build(HERE / sys.argv[1], sys.argv[2], sys.argv[3], cell)
     elif len(sys.argv) == 1:
         missing = [src for src, *_ in TARGETS if not (HERE / src).is_file()]
         if missing:
-            sys.exit("Missing source fonts:\n  " + "\n  ".join(missing))
+            sys.exit("Fehlende Quelldateien:\n  " + "\n  ".join(missing))
         for src, out, family, cell in TARGETS:
             build(HERE / src, out, family, cell)
     else:
-        sys.exit("Usage: python build_mono.py [SRC OUT FAMILY CELL]")
+        sys.exit("Aufruf: python build_mono.py [SRC OUT FAMILY CELL]")

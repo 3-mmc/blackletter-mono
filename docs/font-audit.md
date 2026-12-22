@@ -1,20 +1,23 @@
-# Font audit
+# Prüfbericht zu Blackletter Mono
 
-All five builds have a single advance width, preserve their source Unicode mappings, and register as monospaced in Fontconfig. Every face maps all 95 printable ASCII characters, German umlauts, lowercase `ß`, long `ſ`, and a selection of Western European accented letters. The glyph counts below are Unicode mappings and include spaces and aliases.
+Alle zehn Schriftdateien decken die 95 druckbaren ASCII-Zeichen sowie deutsche Umlaute, `ß` und das lange `ſ` ab. Die Terminal-Schnitte übernehmen alle Zeichenzuordnungen ihrer jeweiligen Grundlage. Sie ergänzen je 73 oder 74 Unicode-Zeichen. Die Anzahl zählt Unicode-Zuordnungen einschließlich Leerzeichen und Aliasen.
 
-| Face | Mapped characters | Advance | Best use from the specimen |
-| --- | ---: | ---: | --- |
-| Deutsch-Gotisch Mono | 252 | 540 | Terminal prompts, headings, and short shell sessions |
-| Deutsch-Gotisch Mono Heavy | 251 | 540 | A slightly denser treatment for the same grid |
-| Deutsch-Gotisch Mono Outline | 251 | 540 | Large display text and overlays with Heavy |
-| Deutsch-Gotisch Mono Shadow | 251 | 540 | Large display text, where the shadow stays distinct |
-| Fette Deutsche Mono | 254 | 440 | Tight display settings with more ornate forms |
+| Schnitt | Zeichenbreite | Display | Terminal |
+| --- | ---: | ---: | ---: |
+| Deutsch-Gotisch | 540 | 252 | 326 |
+| Deutsch-Gotisch Heavy | 540 | 251 | 325 |
+| Deutsch-Gotisch Outline | 540 | 251 | 325 |
+| Deutsch-Gotisch Shadow | 540 | 251 | 325 |
+| Fette Deutsche | 440 | 254 | 327 |
 
-## Priorities for a terminal cut
+## Anpassungen für das Terminal
 
-1. **Keep `Q` inside the Fette cell.** Its outline reaches about unit 693 in a 440-unit cell, more than half a cell into the next column. Keep the long tail in display text and shorten it for a terminal cut. Check `QQ`, `Q_`, and highlighted selections. Heavy and Outline also have smaller overhangs on glyphs such as `F`, `7`, and `u`.
-2. **Tune punctuation at 14–18 px.** The double-stroke hyphen is hard to distinguish from `=` at these sizes. Compare `0/O`, `1/I/l`, brackets, and the pipe in the same row. Strengthen strokes where counters close or fine details disappear. Outline and Shadow are especially faint at terminal sizes.
-3. **Add the missing terminal characters.** Start with `€`, `ẞ`, `←↑→↓`, light box drawing `─│┌┐└┘├┤┬┴┼`, and block/shade characters `█▀▄▌▐░▒▓`. All five faces currently lack combining accents, so also check decomposed accents and attachment in the target terminal.
-4. **Match Deutsch-Gotisch baselines for style swapping.** All four faces share the same horizontal advance. Heavy and Outline also share the same ascent, descent, and line gap. Regular and Shadow carry different vertical metrics, so switching styles can change row height. Measure the tall accents and descenders before choosing shared metrics. [OpenType horizontal metrics](https://learn.microsoft.com/typography/opentype/spec/hhea)
+- **Zellgrenzen.** Beim ursprünglichen Fette-`Q` reicht der Schweif bis ungefähr Einheit 693. In der Terminal-Fassung endet er bei 432 und damit vor der Zellgrenze bei 440. Kleine Überhänge anderer druckbarer ASCII-Zeichen wurden ebenfalls eingepasst.
+- **Lesbarkeit.** Der Bindestrich besteht aus einem Balken. Gleichheitszeichen, Minuszeichen, spitze und eckige Klammern sowie der senkrechte Strich haben kräftigere Konturen. Null und Eins sind durch Punkt und Fuß leichter zu unterscheiden. Die neu gezeichneten Nutzzeichen sind auch in Outline und Shadow gefüllt.
+- **Zeichensatz.** Die Terminal-Schnitte enthalten `€`, `ẞ`, `≠`, die vier Richtungspfeile, je elf einfache leichte und kräftige Rahmenzeichen sowie alle 32 Block- und Schattierungszeichen. Weitere Rahmenformen wie Doppellinien hängen vom Ersatzfont oder vom Terminalprogramm ab.
+- **Akzente.** 13 häufige kombinierende Akzente haben Nullbreite und Anker für lateinische Buchstaben. Das erlaubt sowohl vorkomponierte Zeichen wie `ä` als auch Folgen wie `q́`.
+- **Zeilenhöhe.** Die vier Deutsch-Gotisch-Terminal-Schnitte verwenden dieselbe Grundlinie und Zeilenhöhe. Die größere Zeilenhöhe gibt hohen Akzenten und Unterlängen Platz. Fette Deutsche hat eigene vertikale Metriken für seine kompakteren Formen. Die Rahmen- und Blockzeichen reichen bis zu den jeweiligen Zellgrenzen. [OpenType-Metriken](https://learn.microsoft.com/typography/opentype/spec/hhea)
 
-The audit used FontTools for character maps and outline bounds, Fontconfig for monospace detection, and FreeType via Pillow for visual samples from 14 to 52 px. Terminal-specific clipping and fallback depend on the terminal renderer.
+## Prüfungen
+
+Der Zeichensatz, die Konturgrenzen und die Metriken wurden mit FontTools geprüft. Fontconfig erkennt alle fünf Terminal-Schnitte als dicktengleich. Die Sichtprüfung bei kleinen Schriftgraden verwendet FreeType. Die Akzentpositionierung wurde mit HarfBuzz geprüft. Ob Rahmen pixelgenau anschließen und wie kräftig dünne Striche erscheinen, hängt auch von Schriftgröße, Skalierung und Terminalprogramm ab. Outline und Shadow eignen sich weiterhin besonders für größere Schriftgrade.
